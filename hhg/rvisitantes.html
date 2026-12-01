@@ -15,6 +15,7 @@
   <input type="radio" name="estado-modal" id="modal-guardado" class="toggle-oculto">
   <input type="radio" name="estado-modal" id="modal-eliminar" class="toggle-oculto">
   <input type="radio" name="estado-modal" id="modal-ver" class="toggle-oculto">
+  <input type="radio" name="estado-modal" id="modal-editar" class="toggle-oculto">
 
   <aside class="barra-lateral">
     <nav class="menu">
@@ -41,7 +42,7 @@
   <main class="contenido">
     <header class="encabezado">
       <div class="fila-superior">
-        <h1 style="font-weight: 700;">Registro de Visitantes</h1>
+        <h1>Registro de Visitantes</h1>
         <label for="modal-abierto" class="btn-mas">+</label>
       </div>
       <div class="fila-inferior">
@@ -80,9 +81,9 @@
     </section>
   </main>
 
-  <div class="overlay-modal">
+  <div class="overlay overlay-modal">
     <div class="modal-contenedor">
-      <div class="pestana-modal">+</div>
+      <div class="pestana pestana-modal">+</div>
       <label for="modal-cerrado" class="btn-cerrar">X</label>
 
       <form class="form-modal">
@@ -163,7 +164,7 @@
           </div>
 
           <div class="pie-modal">
-            <label for="modal-guardado" class="btn-guardar" title="Guardar Datos">
+            <label for="modal-guardado" class="btn-accion btn-guardar" title="Guardar Datos">
               <svg viewBox="0 0 24 24">
                 <path d="M12 15V3m0 12l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
               </svg>
@@ -174,9 +175,15 @@
     </div>
   </div>
 
-  <div class="overlay-ver">
+  <div class="overlay overlay-detalle">
     <div class="modal-contenedor">
-      <div class="pestana-ver">I</div>
+      <div class="pestana pestana-ver solo-ver">I</div>
+      <div class="pestana pestana-editar solo-editar">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 20h9" />
+          <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+        </svg>
+      </div>
       <label for="modal-guardado" class="btn-cerrar">X</label>
 
       <form class="form-modal">
@@ -185,29 +192,29 @@
 
           <div class="grupo-input">
             <label>Primer Nombre</label>
-            <input type="text" class="input-modal" value="Tomás" readonly>
+            <input type="text" class="input-modal" value="Tomás">
           </div>
 
           <div class="grupo-input">
             <label>Segundo Nombre</label>
-            <input type="text" class="input-modal" value="Yeral" readonly>
+            <input type="text" class="input-modal" value="Yeral">
           </div>
 
           <div class="grupo-input">
             <label>Primer Apellido</label>
-            <input type="text" class="input-modal" value="Martin" readonly>
+            <input type="text" class="input-modal" value="Martin">
           </div>
 
           <div class="grupo-input">
             <label>Segundo apellido</label>
-            <input type="text" class="input-modal" value="Ramírez" readonly>
+            <input type="text" class="input-modal" value="Ramírez">
           </div>
 
           <div class="grupo-input">
             <label>Celular</label>
             <div class="input-prefijo">
               <span class="prefijo">+57</span>
-              <input type="tel" class="input-modal" value="3123125789" readonly>
+              <input type="tel" class="input-modal" value="3123125789">
             </div>
           </div>
 
@@ -215,7 +222,7 @@
             <label>Telefono</label>
             <div class="input-prefijo">
               <span class="prefijo">+57</span>
-              <input type="tel" class="input-modal" value="3987654321" readonly>
+              <input type="tel" class="input-modal" value="3987654321">
             </div>
           </div>
 
@@ -223,7 +230,7 @@
             <label>Nu. Identificacion</label>
             <div class="input-prefijo">
               <span class="prefijo">CC</span>
-              <input type="text" class="input-modal" value="1234567890" readonly>
+              <input type="text" class="input-modal" value="1234567890">
             </div>
           </div>
         </div>
@@ -232,44 +239,57 @@
           <h3>Datos Vehiculares y de Acceso</h3>
 
           <div class="grupo-input">
-            <label>Vehiculo</label>
-            <input type="text" class="input-modal" value="Carro" readonly>
+            <div class="fila-label">
+              <label>Vehiculo</label>
+              <span>Cantidad: 2</span>
+            </div>
+            <select class="select-modal">
+              <option value="carro" selected>Carro</option>
+              <option value="moto">Moto</option>
+              <option value="bicicleta">Bicicleta</option>
+              <option value="ninguno">Ninguno</option>
+            </select>
           </div>
 
           <div class="grupo-input">
             <label>Marca</label>
-            <input type="text" class="input-modal" value="Toyota" readonly>
+            <input type="text" class="input-modal" value="Toyota">
           </div>
 
           <div class="grupo-input">
             <label>Color</label>
-            <input type="text" class="input-modal" value="Negro" readonly>
+            <input type="text" class="input-modal" value="Negro">
           </div>
 
           <div class="grupo-input">
             <label>Nu. Placa</label>
-            <input type="text" class="input-modal" value="FOQ - 261" readonly>
+            <input type="text" class="input-modal" value="FOQ - 261">
           </div>
 
           <div class="grupo-input">
             <label>Modelo</label>
-            <input type="text" class="input-modal" value="Corolla" readonly>
+            <input type="text" class="input-modal" value="Corolla">
           </div>
 
           <div class="pie-modal">
-            <button type="button" class="btn-lapiz" title="Editar Datos">
+            <label for="modal-editar" class="btn-accion btn-verde solo-ver" title="Editar Datos">
               <svg viewBox="0 0 24 24">
                 <path d="M12 20h9" />
                 <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
               </svg>
-            </button>
+            </label>
+            <label for="modal-guardado" class="btn-accion btn-verde solo-editar" title="Guardar Cambios">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 15V3m0 12l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+              </svg>
+            </label>
           </div>
         </div>
       </form>
     </div>
   </div>
 
-  <div class="overlay-eliminar">
+  <div class="overlay overlay-eliminar">
     <div class="modal-eliminar">
       <p>Seguro quieres eliminar este visitante?</p>
       <div class="acciones-eliminar">
