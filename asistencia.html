@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Asistencia de Visitantes</title>
+  <link rel="stylesheet" href="estilos/barra.css">
+  <link rel="stylesheet" href="estilos/asistencia.css">
+</head>
+<body>
+  <input type="checkbox" id="toggle-menu" class="toggle-oculto" checked>
+
+  <aside class="barra-lateral">
+    <nav class="menu">
+      <a href="index.html" class="enlace">Inicio</a>
+      <a href="pagos.html" class="enlace">Pagos</a>
+      <a href="residentes.html" class="enlace">Registrar Residente</a>
+      <a href="bicicletas.html" class="enlace">Bicicletas</a>
+
+      <label for="toggle-menu" class="enlace">Registrar Visitante</label>
+      <div class="submenu">
+        <a href="rvisitantes.html" class="sub-enlace">Visitantes</a>
+        <a href="asistencia.html" class="sub-enlace">asistencia</a>
+      </div>
+
+      <a href="torres.html" class="enlace">Torres/Aptos</a>
+      <a href="reportes.html" class="enlace">Gestion reportes</a>
+      <a href="zonas.html" class="enlace">Zonas comunes</a>
+      <a href="vehiculos.html" class="enlace">Vehiculos</a>
+      <a href="usuarios.html" class="enlace">Usuarios</a>
+    </nav>
+    <button type="button" class="boton-salir">Salir</button>
+  </aside>
+
+  <main class="contenido">
+    <header class="encabezado">
+      <div class="fila-superior">
+        <h1>Asistencia de Visitantes</h1>
+        <span class="contador-hoy">X asistencias de hoy</span>
+      </div>
+      <div class="fila-inferior">
+        <p>Gestion de los visitantes al asistir</p>
+        <div class="acciones">
+          <input type="text" class="buscador" placeholder="Buscar..">
+          <button type="button" class="btn-nuevo">+ Nueva asistencia</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="tarjeta-tabla">
+      <table class="tabla-asistencias">
+        <thead>
+          <tr>
+            <th>nombres</th>
+            <th>apellidos</th>
+            <th>fecha</th>
+            <th>tiempo</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>tomas yeral</td>
+            <td>martin ramriez</td>
+            <td>12/12/2021</td>
+            <td>12:56pm</td>
+            <td class="celda-acciones">
+              <button type="button" class="btn-editar">I</button>
+              <button type="button" class="btn-eliminar">X</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>
