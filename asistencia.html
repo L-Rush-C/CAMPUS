@@ -9,6 +9,9 @@
 </head>
 <body>
   <input type="checkbox" id="toggle-menu" class="toggle-oculto" checked>
+  <input type="radio" name="estado-modal" id="modal-cerrado" class="toggle-oculto" checked>
+  <input type="radio" name="estado-modal" id="modal-abierto" class="toggle-oculto">
+  <input type="radio" name="estado-modal" id="modal-guardado" class="toggle-oculto">
 
   <aside class="barra-lateral">
     <nav class="menu">
@@ -42,7 +45,7 @@
         <p>Gestion de los visitantes al asistir</p>
         <div class="acciones">
           <input type="text" class="buscador" placeholder="Buscar..">
-          <button type="button" class="btn-nuevo">+ Nueva asistencia</button>
+          <label for="modal-abierto" class="btn-nuevo">+ Nueva asistencia</label>
         </div>
       </div>
     </header>
@@ -59,7 +62,7 @@
           </tr>
         </thead>
         <tbody>
-          <tr>
+          <tr class="fila-guardada">
             <td>tomas yeral</td>
             <td>martin ramriez</td>
             <td>12/12/2021</td>
@@ -73,5 +76,88 @@
       </table>
     </section>
   </main>
+
+  <div class="overlay overlay-modal">
+    <div class="modal-contenedor">
+      <div class="pestana">+</div>
+      <label for="modal-cerrado" class="btn-cerrar">X</label>
+
+      <div class="caja-visitantes">
+        <input type="text" class="buscador-modal" placeholder="Buscar..">
+        <table class="tabla-seleccion">
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Apellido</th>
+              <th>Nu. Identificacion</th>
+              <th>Telefono</th>
+              <th>placa</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Tomas</td>
+              <td>Martin</td>
+              <td>1031714921</td>
+              <td>332497659</td>
+              <td>POO-029</td>
+              <td><input type="radio" name="visitante-sel" class="check-visitante"></td>
+            </tr>
+            <tr>
+              <td>Daniel</td>
+              <td>rocha</td>
+              <td>1283017390</td>
+              <td>332567823</td>
+              <td>FOQ-C61</td>
+              <td><input type="radio" name="visitante-sel" class="check-visitante"></td>
+            </tr>
+            <tr>
+              <td>juan</td>
+              <td>patiño</td>
+              <td>768956734</td>
+              <td>323976521</td>
+              <td>YUA-234</td>
+              <td><input type="radio" name="visitante-sel" class="check-visitante" checked></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="zona-inferior">
+        <div class="selectores">
+          <div class="bloque-selector">
+            <span>Nu. Torre</span>
+            <div class="lista-opciones">
+              <input type="radio" name="torre" id="torre-1" class="opcion-radio" checked>
+              <label for="torre-1" class="item-opcion"><span class="cuadro-opcion"></span>T-001</label>
+
+              <input type="radio" name="torre" id="torre-2" class="opcion-radio">
+              <label for="torre-2" class="item-opcion"><span class="cuadro-opcion"></span>T-002</label>
+
+              <input type="radio" name="torre" id="torre-3" class="opcion-radio">
+              <label for="torre-3" class="item-opcion"><span class="cuadro-opcion"></span>T-003</label>
+            </div>
+          </div>
+
+          <div class="bloque-selector">
+            <span>Nu. Apartamento</span>
+            <div class="lista-opciones">
+              <input type="radio" name="apto" id="apto-1" class="opcion-radio" checked>
+              <label for="apto-1" class="item-opcion"><span class="cuadro-opcion"></span>101</label>
+
+              <input type="radio" name="apto" id="apto-2" class="opcion-radio">
+              <label for="apto-2" class="item-opcion"><span class="cuadro-opcion"></span>102</label>
+
+              <input type="radio" name="apto" id="apto-3" class="opcion-radio">
+              <label for="apto-3" class="item-opcion"><span class="cuadro-opcion"></span>103</label>
+            </div>
+          </div>
+        </div>
+
+        <label for="modal-guardado" class="btn-confirmar">Confirmar</label>
+      </div>
+    </div>
+  </div>
 </body>
 </html>
