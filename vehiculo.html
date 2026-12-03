@@ -3,24 +3,161 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Barra lateral</title>
+  <title>Registro de Vehículos</title>
   <link rel="stylesheet" href="estilos/barra.css">
+  <link rel="stylesheet" href="estilos/vehiculo.css">
 </head>
 <body>
   <aside class="barra-lateral">
     <nav class="menu">
-      <a href="#" class="enlace">Inicio</a>
-      <a href="#" class="enlace">Pagos</a>
-      <a href="#" class="enlace">Registrar Residente</a>
-      <a href="#" class="enlace">Bicicletas</a>
-      <a href="#" class="enlace">Registrar Visitante</a>
-      <a href="#" class="enlace">Torres/Aptos</a>
-      <a href="#" class="enlace">Gestion reportes</a>
-      <a href="#" class="enlace">Zonas comunes</a>
-      <a href="#" class="enlace">Vehiculos</a>
-      <a href="#" class="enlace">Usuarios</a>
+      <a href="incio.html" class="enlace">Inicio</a>
+      <a href="pagos.html" class="enlace">Pagos</a>
+      <a href="rresidentes.html" class="enlace">Registrar Residente</a>
+      <a href="bicicletas.html" class="enlace">Bicicletas</a>
+      <a href="rvisitantes.html" class="enlace">Registrar Visitante</a>
+      <a href="torresaptos.html" class="enlace">Torres/Aptos</a>
+      <a href="reportes.html" class="enlace">Gestion reportes</a>
+      <a href="zonas.html" class="enlace">Zonas comunes</a>
+      <details class="grupo-vehiculos" open>
+        <summary class="enlace enlace-vehiculos">Vehiculos</summary>
+        <div class="submenu-vehiculos">
+          <span class="subenlace subenlace-activo" aria-current="page">R. Vehiculos</span>
+          <span class="subenlace">Parqueadero</span>
+        </div>
+      </details>
+      <a href="usuarios.html" class="enlace">Usuarios</a>
     </nav>
     <button type="button" class="boton-salir">Salir</button>
   </aside>
+  <main class="contenido">
+    <header class="encabezado">
+      <div class="titulos">
+        <h1>Registro de Vehiculos</h1>
+        <p class="subtitulo">Gestion de los vehiculos</p>
+      </div>
+      <div class="controles-superiores">
+        <p class="resumen-registros">X registros</p>
+        <div class="acciones-superiores">
+          <span class="campo-busqueda" aria-hidden="true">Buscar..</span>
+          <a class="boton-nuevo" href="#nuevo-vehiculo">+ Nuevo Vehiculo</a>
+        </div>
+      </div>
+    </header>
+    <section class="tarjeta-tabla" aria-label="Listado de vehículos registrados">
+      <table class="tabla-vehiculos">
+        <thead>
+          <tr>
+            <th scope="col">nombre</th>
+            <th scope="col">apellidos</th>
+            <th scope="col">cedula</th>
+            <th scope="col">vehiculo</th>
+            <th scope="col">placa</th>
+            <th scope="col" aria-label="Acciones"></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>tomas</td>
+            <td>martin</td>
+            <td>1021318951</td>
+            <td>carro</td>
+            <td>FOQ-264</td>
+            <td class="acciones-fila"><span class="icono-accion accion-editar" aria-hidden="true">I</span><span class="icono-accion accion-eliminar" aria-hidden="true">X</span></td>
+          </tr>
+          <tr>
+            <td>jorge</td>
+            <td>perez</td>
+            <td>1022413242</td>
+            <td>moto</td>
+            <td>FZE-221</td>
+            <td class="acciones-fila"><span class="icono-accion accion-editar" aria-hidden="true">I</span><span class="icono-accion accion-eliminar" aria-hidden="true">X</span></td>
+          </tr>
+          <tr>
+            <td>samuel</td>
+            <td>torres</td>
+            <td>3101914242</td>
+            <td>carro</td>
+            <td>POO-26F</td>
+            <td class="acciones-fila"><span class="icono-accion accion-editar" aria-hidden="true">I</span><span class="icono-accion accion-eliminar" aria-hidden="true">X</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+  <div class="modal-vehiculo" id="nuevo-vehiculo">
+    <a class="modal-fondo-vehiculo" href="#" aria-label="Cerrar ventana de nuevo vehículo"></a>
+    <section class="panel-modal-vehiculo" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-vehiculo">
+      <a class="cerrar-modal-vehiculo" href="#" aria-label="Cerrar ventana">×</a>
+      <span class="agregar-mas-vehiculo" aria-hidden="true">+</span>
+      <h2 class="solo-lectores" id="titulo-modal-vehiculo">Agregar vehículo</h2>
+      <div class="formulario-vehiculo">
+        <label class="campo-vehiculo">
+          <span>Vehiculo</span>
+          <select aria-label="Tipo de vehículo">
+            <option>Carro</option>
+            <option>Moto</option>
+            <option>Bicicleta</option>
+          </select>
+        </label>
+        <label class="campo-vehiculo">
+          <span>Color</span>
+          <input type="text" value="Negro">
+        </label>
+        <label class="campo-vehiculo">
+          <span>Modelo</span>
+          <input type="text" value="Corolla">
+        </label>
+        <label class="campo-vehiculo">
+          <span>Marca</span>
+          <input type="text" value="Toyota">
+        </label>
+        <label class="campo-vehiculo">
+          <span>Nu. Placa</span>
+          <input type="text" value="FOQ-264">
+        </label>
+      </div>
+
+      <section class="grupo-personas-vehiculo" aria-labelledby="titulo-visitante">
+        <div class="encabezado-personas">
+          <h3 id="titulo-visitante">Visitante</h3>
+          <label class="solo-lectores" for="buscar-visitante">Buscar visitante</label>
+          <input id="buscar-visitante" class="buscar-persona" type="search" placeholder="Buscar...">
+        </div>
+        <div class="tabla-personas-contenedor">
+          <table class="tabla-personas">
+            <thead>
+              <tr><th scope="col">Nombre</th><th scope="col">Apellido</th><th scope="col">Nu. Identificacion</th><th scope="col">Vehiculo</th><th scope="col">placa</th><th scope="col"><span class="solo-lectores">Seleccionar</span></th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Tomas</td><td>Martin</td><td>10317194921</td><td>Moto</td><td>POO-029</td><td><input type="checkbox" aria-label="Seleccionar visitante Tomas Martin"></td></tr>
+              <tr><td>Daniel</td><td>rocha</td><td>1230187390</td><td>Carro</td><td>FOO-C61</td><td><input type="checkbox" aria-label="Seleccionar visitante Daniel Rocha"></td></tr>
+              <tr><td>Juan</td><td>patiño</td><td>789567345</td><td>Moto</td><td>YUA-234</td><td><input type="checkbox" aria-label="Seleccionar visitante Juan Patiño" checked></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="grupo-personas-vehiculo" aria-labelledby="titulo-residente">
+        <div class="encabezado-personas">
+          <h3 id="titulo-residente">Residente</h3>
+          <label class="solo-lectores" for="buscar-residente-vehiculo">Buscar residente</label>
+          <input id="buscar-residente-vehiculo" class="buscar-persona" type="search" placeholder="Buscar...">
+        </div>
+        <div class="tabla-personas-contenedor">
+          <table class="tabla-personas">
+            <thead>
+              <tr><th scope="col">Nombre</th><th scope="col">Apellido</th><th scope="col">Nu. Identificacion</th><th scope="col">Vehiculo</th><th scope="col">placa</th><th scope="col"><span class="solo-lectores">Seleccionar</span></th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Tomas</td><td>Martin</td><td>10317194921</td><td>Moto</td><td>POO-029</td><td><input type="checkbox" aria-label="Seleccionar residente Tomas Martin"></td></tr>
+              <tr><td>Daniel</td><td>rocha</td><td>1230187390</td><td>Carro</td><td>FOO-C61</td><td><input type="checkbox" aria-label="Seleccionar residente Daniel Rocha"></td></tr>
+              <tr><td>Juan</td><td>patiño</td><td>789567345</td><td>Moto</td><td>YUA-234</td><td><input type="checkbox" aria-label="Seleccionar residente Juan Patiño"></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <button class="boton-agregar-vehiculo" type="button">Agregar</button>
+    </section>
+  </div>
 </body>
 </html>
