@@ -260,23 +260,15 @@ display: inline-flex;
   cursor: pointer;
 }
 
-.btn-confirmar:hover {
-  background: #58c940;
-}
-
-
 .campo-busqueda {
-  width: 219px;
-  height: 27px;
-  padding: 4px 10px;
-  border: 0;
-  border-radius: 6px;
-  background: #d8d8d8;
-  color: #0e1628;
-  font: inherit;
-  font-size: 14px;
+    width: 210px;
+    padding: 7px 12px;
+    border: none;
+    border-radius: 6px;
+    background: #d9d9d9;
+    color: #333;
+    font-size: 13px;
 }
-
 
 
 

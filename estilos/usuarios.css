@@ -1,0 +1,444 @@
+/*hace que mi contenido se separa de la barra a mi pagina*/
+body {
+    display: flex;
+}
+
+/*proporciones de la tabla de los pagos*/
+.contenido {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 24px 32px;
+}
+
+/*le dice al la parte del encabezado en donde estar*/
+.encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 14px;
+}
+
+/*el color de las letras y su estilo las del titulo*/
+.titulos h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #0e1628;
+    margin-bottom: 4px;
+}
+
+/*el estilo del subtitulo*/
+.subtitulo {
+    font-size: 14px;
+    font-weight: 600;
+    color: #9aa0ac;
+}
+
+/*el estilo de las letras del lateral derecho superior*/
+.resumen-pagos {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    font-size: 16px;
+    font-weight: 600;
+    color: #9aa0ac;
+    line-height: 1.4;
+}
+
+/*le da la forma a la tabla blanca interior*/
+.tarjeta-tabla {
+    flex: 1;
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 18px 20px;
+}
+
+/*En general esto de tabla pagos aunque no este directamente citado en el html es decir no esta citado tabla pagos th o td 
+todas conforman y le dan el estilo la forma a la tabla de pagos*/
+.tabla-pagos {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.tabla-pagos th {
+    padding: 0 16px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #a3a8b4;
+    border-bottom: 1px solid #d1d5db;
+}
+
+.tabla-pagos td {
+    padding: 10px 16px;
+    font-size: 14px;
+    color: #374151;
+}
+
+/*el colorcito de para las filas de la tabla*/
+.fila-alterna {
+    background-color: #efefef;
+}
+
+/*estado de pago para eso es el estilo*/
+.estado.no-pago {
+    color: #e5484d;
+}
+
+/*Estilo del estado de pagado*/
+.estado.pago {
+    color: #46d338;
+}
+
+.horizonte {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+/*es el que le da forma y estilo al boton de informacion*/
+.btn-accion {
+    width: 44px;
+    height: 28px;
+    border: none;
+    border-radius: 4px;
+    background-color: #ffe374;
+    color: #ffffff;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+}
+
+/*es el que le da forma y estilo al boton de cerrar*/
+.btn-cerrar {
+    width: 44px;
+    height: 28px;
+    border: none;
+    border-radius: 4px;
+    background-color: #ff7d74;
+    color: #ffffff;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+}
+
+/*funciona para la pantalla que se abre de info*/
+#toggle-modal:checked~.modal-overlay {
+    display: flex;
+}
+
+/* Fondo oscuro que cubre la pantalla */
+.modal-overlay {
+    display: none;
+    /* Oculto por defecto */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.35);
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+/* Abre el modal cuando su #id coincide con la URL (#modal-info-usuario, etc.) */
+.modal-overlay:target {
+    display: flex;
+}
+
+/* Se activa cuando JS agrega la clase "abierto" */
+.modal-overlay.abierto {
+    display: flex;
+}
+
+/* Caja gris exterior */
+.modal-caja {
+    position: relative;
+    background: #efefef;
+    padding: 16px;
+    border-radius: 16px;
+    width: 90%;
+    max-width: 720px;
+}
+
+/* Pestaña amarilla superior izquierda */
+.pestana-info {
+    position: absolute;
+    top: -30px;
+    left: 24px;
+    width: 90px;
+    height: 30px;
+    background: #ffe374;
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 6px 6px 0 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Pestaña verde superior izquierda (segunda pantalla) */
+.pestana-verde {
+    position: absolute;
+    top: -30px;
+    left: 24px;
+    width: 90px;
+    height: 30px;
+    background: #7be382;
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 6px 6px 0 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Botón X superior derecha */
+.pestana-cerrar {
+    position: absolute;
+    top: -30px;
+    right: 0;
+    width: 76px;
+    height: 45px;
+    background: #efefef;
+    border: none;
+    border-radius: 8px 8px 0 0;
+    color: #c9c4c4;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+}
+
+/* Tarjeta blanca interior */
+.modal-cuerpo {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 22px 26px;
+}
+
+/* 3 columnas para los datos */
+.grid-datos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px 20px;
+}
+
+.dato {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.etiqueta {
+    font-size: 12px;
+    font-weight: 600;
+    color: #374151;
+}
+
+/* Caja gris de solo lectura */
+.valor {
+    background: #ebebeb;
+    color: #6b7280;
+    font-size: 12px;
+    padding: 6px 10px;
+    border-radius: 4px;
+}
+
+/* Prefijo (+57 / CC) + valor en una misma fila */
+.caja-valor {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #ebebeb;
+    color: #6b7280;
+    font-size: 12px;
+    padding: 6px 10px;
+    border-radius: 4px;
+}
+
+.prefijo {
+    font-weight: 600;
+}
+
+.btn-confirmar {
+    align-self: flex-start;
+    background: #6be052;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    padding: 6px 16px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.campo-busqueda {
+    width: 210px;
+    padding: 7px 12px;
+    border: none;
+    border-radius: 6px;
+    background: #d9d9d9;
+    color: #333;
+    font-size: 13px;
+}
+
+/* --- Estilos extra para Usuarios --- */
+.btn-nuevo-usuario {
+    background: #63c5a8;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 7px 14px;
+    border-radius: 6px;
+    white-space: nowrap;
+}
+
+.fila-usuario-top {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 24px;
+    margin-bottom: 12px;
+}
+
+.caja-clave {
+    background: #ebebeb;
+    border-radius: 4px;
+    padding: 6px 10px;
+}
+
+.etiqueta-clave {
+    font-size: 12px;
+    color: #6b7280;
+}
+
+.titulo-permisos {
+    display: block;
+    color: #9aa0ac;
+    margin-bottom: 8px;
+}
+
+.grid-permisos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 28px;
+    max-height: 230px;
+    overflow-y: auto;
+    padding-right: 6px;
+}
+
+.fila-permiso {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 12px;
+    color: #4b5563;
+    cursor: pointer;
+    padding-bottom: 4px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.check-permiso {
+    display: none;
+}
+
+.switch-visual {
+    position: relative;
+    width: 34px;
+    height: 18px;
+    background: #d1d5db;
+    border-radius: 999px;
+    flex-shrink: 0;
+}
+
+.switch-visual::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 14px;
+    height: 14px;
+    background: #ffffff;
+    border-radius: 50%;
+}
+
+.check-permiso:checked+.switch-visual {
+    background: #7be3b5;
+}
+
+.check-permiso:checked+.switch-visual::after {
+    left: 18px;
+}
+
+.boton-lateral-verde {
+    position: absolute;
+    right: -46px;
+    bottom: 18px;
+    width: 38px;
+    height: 38px;
+    border-radius: 6px;
+    background: #7be382;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.caja-confirmar {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 20px 24px;
+    width: 90%;
+    max-width: 420px;
+}
+
+.texto-confirmar {
+    font-size: 13px;
+    color: #374151;
+    margin-bottom: 14px;
+}
+
+.botones-confirmar {
+    display: flex;
+    gap: 14px;
+}
+
+.btn-cancelar-modal,
+.btn-aceptar-modal {
+    flex: 1;
+    text-align: center;
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.btn-cancelar-modal {
+    background: #d9d9d9;
+    color: #ffffff;
+    border: 2px solid #3b9ef5;
+}
+
+.btn-aceptar-modal {
+    background: #ff8a8a;
+    color: #ffffff;
+}

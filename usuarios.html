@@ -4,16 +4,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Usuarios</title>
+    <title>Registro de Usuarios</title>
     <link rel="stylesheet" href="estilos/barra.css">
-    <link rel="stylesheet" href="estilos/pagos.css">
+    <link rel="stylesheet" href="estilos/usuarios.css">
 </head>
 
 <body>
     <aside class="barra-lateral">
         <nav class="menu">
             <a href="incio.html" class="enlace">Inicio</a>
-            <a href="pagos.html" class="enlace activo">Pagos</a>
+            <a href="pagos.html" class="enlace">Pagos</a>
             <a href="rresidentes.html" class="enlace">Registrar Residente</a>
             <a href="bicicletas.html" class="enlace">Bicicletas</a>
             <a href="rvisitantes.html" class="enlace">Registrar Visitante</a>
@@ -21,7 +21,7 @@
             <a href="reportes.html" class="enlace">Gestion reportes</a>
             <a href="zonas.html" class="enlace">Zonas comunes</a>
             <a href="vehiculo.html" class="enlace">Vehiculos</a>
-            <a href="usuarios.html" class="enlace">Usuarios</a>
+            <a href="usuarios.html" class="enlace activo">Usuarios</a>
         </nav>
         <button type="button" class="boton-salir">Salir</button>
     </aside>
@@ -29,144 +29,282 @@
     <main class="contenido">
         <header class="encabezado">
             <div class="titulos">
-                <h1>Registro de usuarios</h1>
-                <p class="subtitulo">Gestion de usuarios</p>
+                <h1>Registro de Usuarios</h1>
+                <p class="subtitulo">Gestion de Usuarios</p>
             </div>
 
             <div class="controles-superiores">
                 <div class="resumen-pagos">
                     <span>X registros</span>
                 </div>
-                <input type="text" class="buscador" placeholder="Buscar..">
+                <div class="horizonte">
+                    <input type="search" class="campo-busqueda" placeholder="Buscar..">
+                    <a href="#modal-editar-usuario" class="btn-nuevo-usuario">+ Nuevo Usuario</a>
+                </div>
             </div>
         </header>
-
-        <!-- Interruptor oculto para abrir/cerrar la pestaña sin JS -->
-        <input type="checkbox" id="toggle-modal" style="display: none;">
 
         <section class="tarjeta-tabla">
             <table class="tabla-pagos">
                 <thead>
                     <tr>
-                        <th>nombre</th>
-                        <th>apellido</th>
-                        <th>torre</th>
-                        <th>piso</th>
-                        <th>apartamendo</th>
-                        <th>dias</th>
-                        <th>estado</th>
+                        <th>Usuario</th>
+                        <th>Permisos</th>
                         <th></th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
-                        <td>tomas</td>
-                        <td>martin</td>
-                        <td>T1</td>
-                        <td>P1</td>
-                        <td>101</td>
-                        <td>24</td>
-                        <td class="estado no-pago">No pago</td>
-                        <td class="horizonte">
-                            <label for="toggle-modal" class="btn-accion">|</label>
-                            <label for="toggle-modal" class="btn-cerrar">X</label>
+                        <td>tomas12cl</td>
+                        <td>1 / 26</td>
+                        <td>
+                            <div class="horizonte">
+                                <a href="#modal-info-usuario" class="btn-accion">|</a>
+                                <a href="#modal-eliminar-usuario" class="btn-cerrar">X</a>
+                            </div>
                         </td>
                     </tr>
                     <tr class="fila-alterna">
-                        <td>daniel</td>
-                        <td>rocha</td>
-                        <td>T1</td>
-                        <td>P1</td>
-                        <td>102</td>
-                        <td>28</td>
-                        <td class="estado pago">Pago</td>
-                        <td class="horizonte">
-                            <label for="toggle-modal" class="btn-accion">|</label>
-                            <label for="toggle-modal" class="btn-cerrar">X</label>
+                        <td>jose44as</td>
+                        <td>20 / 26</td>
+                        <td>
+                            <div class="horizonte">
+                                <a href="#modal-info-usuario" class="btn-accion">|</a>
+                                <a href="#modal-eliminar-usuario" class="btn-cerrar">X</a>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>marie11cl</td>
+                        <td>12 / 26</td>
+                        <td>
+                            <div class="horizonte">
+                                <a href="#modal-info-usuario" class="btn-accion">|</a>
+                                <a href="#modal-eliminar-usuario" class="btn-cerrar">X</a>
+                            </div>
                         </td>
                     </tr>
                 </tbody>
             </table>
         </section>
 
-        <!-- Pestaña emergente de información (solo lectura) -->
-        <div class="modal-overlay">
+        <!-- Pestaña 1: Info de usuario (pestaña amarilla '|' + botón lateral lápiz) -->
+        <div id="modal-info-usuario" class="modal-overlay">
             <div class="modal-caja">
                 <div class="pestana-info">|</div>
-                <label for="toggle-modal" class="pestana-cerrar">X</label>
+                <a href="#" class="pestana-cerrar">X</a>
 
                 <div class="modal-cuerpo">
-                    <div class="grid-datos">
+                    <div class="fila-usuario-top">
                         <div class="dato">
-                            <span class="etiqueta">Primer Nombre</span>
-                            <span class="valor">tomas</span>
+                            <span class="etiqueta">usuario</span>
+                            <span class="valor">tomas12cl</span>
                         </div>
                         <div class="dato">
-                            <span class="etiqueta">Primer Apellido</span>
-                            <span class="valor">martin</span>
-                        </div>
-                        <div class="dato">
-                            <span class="etiqueta">Torre</span>
-                            <span class="valor">T-001</span>
-                        </div>
-
-                        <div class="dato">
-                            <span class="etiqueta">Segundo Nombre</span>
-                            <span class="valor">yair</span>
-                        </div>
-                        <div class="dato">
-                            <span class="etiqueta">Segundo apellido</span>
-                            <span class="valor">ramirez</span>
-                        </div>
-                        <div class="dato">
-                            <span class="etiqueta">Piso</span>
-                            <span class="valor">P1</span>
-                        </div>
-
-                        <div class="dato">
-                            <span class="etiqueta">Celular</span>
-                            <div class="caja-valor">
-                                <span class="prefijo">+57</span>
-                                <span class="valor-sin-fondo">3123456789</span>
+                            <span class="etiqueta">contraseña</span>
+                            <div class="caja-clave">
+                                <span class="etiqueta-clave">Mostrar contraseña</span>
                             </div>
-                        </div>
-                        <div class="dato">
-                            <span class="etiqueta">Telefono</span>
-                            <div class="caja-valor">
-                                <span class="prefijo">+57</span>
-                                <span class="valor-sin-fondo">3567654321</span>
-                            </div>
-                        </div>
-                        <div class="dato">
-                            <span class="etiqueta">Apartamento</span>
-                            <span class="valor">101</span>
-                        </div>
-
-                        <div class="dato">
-                            <span class="etiqueta">Nu. Identificacion</span>
-                            <div class="caja-valor">
-                                <span class="prefijo">CC</span>
-                                <span class="valor-sin-fondo">1234567890</span>
-                            </div>
-                        </div>
-                        <div class="dato">
-                            <span class="etiqueta">fecha ingreso</span>
-                            <span class="valor">12/06/2025</span>
-                        </div>
-                        <div class="dato">
-                            <span class="etiqueta">Dias faltantes</span>
-                            <span class="valor">24</span>
-                        </div>
-
-                        <div class="dato">
-                            <span class="etiqueta">Estado de pago</span>
-                            <span class="valor">No pago</span>
-                        </div>
-                        <div class="dato">
-                            <span class="etiqueta">Confirmar que ya pago</span>
-                            <button type="button" class="btn-confirmar">Confirmar pago</button>
                         </div>
                     </div>
+
+                    <span class="etiqueta titulo-permisos">permisos</span>
+                    <div class="grid-permisos">
+                        <label class="fila-permiso">
+                            <span>Agregar residente</span>
+                            <input type="checkbox" class="check-permiso" checked>
+                            <span class="switch-visual"></span>
+                        </label>
+                        <label class="fila-permiso">
+                            <span>Registrar visitante</span>
+                            <input type="checkbox" class="check-permiso" checked>
+                            <span class="switch-visual"></span>
+                        </label>
+
+                        <label class="fila-permiso">
+                            <span>Informacion residente</span>
+                            <input type="checkbox" class="check-permiso">
+                            <span class="switch-visual"></span>
+                        </label>
+                        <label class="fila-permiso">
+                            <span>Eliminar visitante</span>
+                            <input type="checkbox" class="check-permiso">
+                            <span class="switch-visual"></span>
+                        </label>
+
+                        <label class="fila-permiso">
+                            <span>Eliminar residente</span>
+                            <input type="checkbox" class="check-permiso" checked>
+                            <span class="switch-visual"></span>
+                        </label>
+                        <label class="fila-permiso">
+                            <span>Editar visitante</span>
+                            <input type="checkbox" class="check-permiso" checked>
+                            <span class="switch-visual"></span>
+                        </label>
+
+                        <label class="fila-permiso">
+                            <span>Editar residente</span>
+                            <input type="checkbox" class="check-permiso">
+                            <span class="switch-visual"></span>
+                        </label>
+                        <label class="fila-permiso">
+                            <span>Ver visitante</span>
+                            <input type="checkbox" class="check-permiso">
+                            <span class="switch-visual"></span>
+                        </label>
+
+                        <label class="fila-permiso">
+                            <span>Registrar bicicleta</span>
+                            <input type="checkbox" class="check-permiso" checked>
+                            <span class="switch-visual"></span>
+                        </label>
+                        <label class="fila-permiso">
+                            <span>Registrar torre</span>
+                            <input type="checkbox" class="check-permiso" checked>
+                            <span class="switch-visual"></span>
+                        </label>
+
+                        <label class="fila-permiso">
+                            <span>Editar bicicleta</span>
+                            <input type="checkbox" class="check-permiso">
+                            <span class="switch-visual"></span>
+                        </label>
+                        <label class="fila-permiso">
+                            <span>Editar torre</span>
+                            <input type="checkbox" class="check-permiso">
+                            <span class="switch-visual"></span>
+                        </label>
+
+                        <label class="fila-permiso">
+                            <span>Eliminar bicicleta</span>
+                            <input type="checkbox" class="check-permiso" checked>
+                            <span class="switch-visual"></span>
+                        </label>
+                        <label class="fila-permiso">
+                            <span>Eliminar torre</span>
+                            <input type="checkbox" class="check-permiso" checked>
+                            <span class="switch-visual"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <a href="#modal-editar-usuario" class="boton-lateral-verde" aria-label="Editar">✎</a>
+            </div>
+        </div>
+
+        <!-- Pestaña 2: Editar / Nuevo usuario (pestaña verde lápiz + botón lateral guardar/descargar) -->
+        <div id="modal-editar-usuario" class="modal-overlay">
+            <div class="modal-caja">
+                <div class="pestana-verde">✎</div>
+                <a href="#" class="pestana-cerrar">X</a>
+
+                <div class="modal-cuerpo">
+                    <div class="fila-usuario-top">
+                        <div class="dato">
+                            <span class="etiqueta">usuario</span>
+                            <span class="valor">tomas12cl</span>
+                        </div>
+                        <div class="dato">
+                            <span class="etiqueta">contraseña</span>
+                            <div class="caja-clave">
+                                <span class="etiqueta-clave">Mostrar contraseña</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <span class="etiqueta titulo-permisos">permisos</span>
+                    <div class="grid-permisos">
+                        <label class="fila-permiso">
+                            <span>Agregar residente</span>
+                            <input type="checkbox" class="check-permiso" checked>
+                            <span class="switch-visual"></span>
+                        </label>
+                        <label class="fila-permiso">
+                            <span>Registrar visitante</span>
+                            <input type="checkbox" class="check-permiso" checked>
+                            <span class="switch-visual"></span>
+                        </label>
+
+                        <label class="fila-permiso">
+                            <span>Informacion residente</span>
+                            <input type="checkbox" class="check-permiso">
+                            <span class="switch-visual"></span>
+                        </label>
+                        <label class="fila-permiso">
+                            <span>Eliminar visitante</span>
+                            <input type="checkbox" class="check-permiso">
+                            <span class="switch-visual"></span>
+                        </label>
+
+                        <label class="fila-permiso">
+                            <span>Eliminar residente</span>
+                            <input type="checkbox" class="check-permiso" checked>
+                            <span class="switch-visual"></span>
+                        </label>
+                        <label class="fila-permiso">
+                            <span>Editar visitante</span>
+                            <input type="checkbox" class="check-permiso" checked>
+                            <span class="switch-visual"></span>
+                        </label>
+
+                        <label class="fila-permiso">
+                            <span>Editar residente</span>
+                            <input type="checkbox" class="check-permiso">
+                            <span class="switch-visual"></span>
+                        </label>
+                        <label class="fila-permiso">
+                            <span>Ver visitante</span>
+                            <input type="checkbox" class="check-permiso">
+                            <span class="switch-visual"></span>
+                        </label>
+
+                        <label class="fila-permiso">
+                            <span>Registrar bicicleta</span>
+                            <input type="checkbox" class="check-permiso" checked>
+                            <span class="switch-visual"></span>
+                        </label>
+                        <label class="fila-permiso">
+                            <span>Registrar torre</span>
+                            <input type="checkbox" class="check-permiso" checked>
+                            <span class="switch-visual"></span>
+                        </label>
+
+                        <label class="fila-permiso">
+                            <span>Editar bicicleta</span>
+                            <input type="checkbox" class="check-permiso">
+                            <span class="switch-visual"></span>
+                        </label>
+                        <label class="fila-permiso">
+                            <span>Editar torre</span>
+                            <input type="checkbox" class="check-permiso">
+                            <span class="switch-visual"></span>
+                        </label>
+
+                        <label class="fila-permiso">
+                            <span>Eliminar bicicleta</span>
+                            <input type="checkbox" class="check-permiso" checked>
+                            <span class="switch-visual"></span>
+                        </label>
+                        <label class="fila-permiso">
+                            <span>Eliminar torre</span>
+                            <input type="checkbox" class="check-permiso" checked>
+                            <span class="switch-visual"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <a href="#" class="boton-lateral-verde" aria-label="Guardar">⬇</a>
+            </div>
+        </div>
+
+        <!-- Pestaña 3: Confirmar eliminar -->
+        <div id="modal-eliminar-usuario" class="modal-overlay">
+            <div class="caja-confirmar">
+                <p class="texto-confirmar">Seguro quieres eliminar este usuario?</p>
+                <div class="botones-confirmar">
+                    <a href="#" class="btn-cancelar-modal">Cancelar</a>
+                    <a href="#" class="btn-aceptar-modal">Aceptar</a>
                 </div>
             </div>
         </div>
