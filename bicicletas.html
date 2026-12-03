@@ -1,37 +1,32 @@
 <!DOCTYPE html>
-
 <html lang="es">
 
 <head>
-
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Registro de Bicicletas</title>
-
-    <link rel="stylesheet" href="estilos/barraa.css">
-
+    <link rel="stylesheet" href="estilos/barra.css">
 </head>
 
 <body>
     <!-- MENU LATERAL -->
     <aside class="sidebar">
         <nav>
-            <a href="inicio.html">Inicio</a>
-            <a href="pagos.html">Pagos</a>
-            <a href="rresidente.html">Registrar Residente</a>
+            <a href="#">Inicio</a>
+            <a href="#">Pagos</a>
+            <a href="#">Registrar Residente</a>
             <a href="bicicletas.html" class="active">Bicicletas</a>
-            <a href="rvisitantes.html">Registrar Visitante</a>
-            <a href="torres/apto.html">Torres/Aptos</a>
-            <a href="reportes.html">Gestion reportes</a>
-            <a href="zcomunes.html">Zonas comunes</a>
-            <a href="vehiculo.html">Vehículos</a>
-            <a href="usuario.html">Usuarios</a>
+            <a href="#">Registrar Visitante</a>
+            <a href="#">Torres/Aptos</a>
+            <a href="#">Gestion reportes</a>
+            <a href="#">Zonas comunes</a>
+            <a href="#">Vehículos</a>
+            <a href="#">Usuarios</a>
         </nav>
 
         <button class="salir">Salir</button>
     </aside>
+
     <!-- CONTENIDO -->
     <main class="contenido">
         <header class="encabezado">
@@ -47,8 +42,8 @@
                     + Nueva bicicleta
                 </a>
             </div>
-
         </header>
+
         <!-- TABLA -->
         <section class="tabla">
             <table>
@@ -62,31 +57,29 @@
                         <th></th>
                     </tr>
                 </thead>
-
                 <tbody>
-                    <tr>
-                        <td>Gabriel Santiago</td>
-                        <td>Diaz Rodriguez</td>
-                        <td>123456789</td>
-                        <td>3123125789</td>
-                        <td>678534212</td>
-                        <td class="botones">
-                            <a href="#editar" class="editar">✎</a>
-                            <input type="checkbox" id="borrar1" class="borrar">
-                            <label for="borrar1" class="eliminar">X</label>
-                        </td>
-                    </tr>
 
                     <tr>
                         <td>Nikole</td>
                         <td>Pinto</td>
+                        <td>987654321</td>
+                        <td>3123125789</td>
+                        <td>678534212</td>
+                        <td class="botones">
+                            <a href="#editar" class="editar">✎</a>
+                            <a href="#eliminar" class="eliminar">X</a>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>Gabriel</td>
+                        <td>Diaz</td>
                         <td>465484515</td>
                         <td>6548946784</td>
                         <td>878789764</td>
                         <td class="botones">
                             <a href="#editar" class="editar">✎</a>
-                            <input type="checkbox" id="borrar2" class="borrar">
-                            <label for="borrar2" class="eliminar">X</label>
+                            <a href="#eliminar" class="eliminar">X</a>
                         </td>
                     </tr>
                 </tbody>
@@ -105,21 +98,20 @@
         </div>
     </div>
 
-
     <!-- VENTANA EDITAR -->
     <div class="fondo" id="editar">
         <div class="formulario grande">
             <a href="#" class="cerrar">X</a>
             <div class="icono">✎</div>
             <div class="campos">
-                <label>Nu. Serie<input type="text" value="38515348234"></label>
-
-
+                <label>
+                    Nu. Serie
+                    <input type="text" value="38515348234">
+                </label>
                 <label>
                     Color
                     <input type="text">
                 </label>
-
 
                 <div class="grupo">
                     <p>Torre</p>
@@ -128,14 +120,12 @@
                     <label><input type="radio" name="torre"> T-003</label>
                 </div>
 
-
                 <div class="grupo">
                     <p>Piso</p>
                     <label><input type="radio" name="piso" checked> P1</label>
                     <label><input type="radio" name="piso"> P2</label>
                     <label><input type="radio" name="piso"> P3</label>
                 </div>
-
 
                 <div class="grupo">
                     <p>Apartamento</p>
@@ -144,18 +134,16 @@
                     <label><input type="radio" name="apto"> 103</label>
                 </div>
 
-
                 <div class="grupo">
                     <p>Residente</p>
-                    <label><input type="radio" name="residente" checked> Laura Molina</label>
-                    <label><input type="radio" name="residente"> Nikole Pinto</label>
+                    <label><input type="radio" name="residente" checked> Nikole Pinto</label>
                     <label><input type="radio" name="residente"> Gabriel Diaz</label>
+                    <label><input type="radio" name="residente"> Jorge Esteban</label>
                 </div>
             </div>
             <button class="guardar">⇩</button>
         </div>
     </div>
-
 
     <!-- VENTANA NUEVA BICICLETA -->
     <div class="fondo" id="nueva">
@@ -163,22 +151,20 @@
             <a href="#" class="cerrar">X</a>
             <div class="icono">+</div>
             <div class="campos">
-                <label>Nu. serie<input type="text"></label>
-
-
+                <label>
+                    Nu. serie
+                    <input type="text">
+                </label>
                 <label>
                     Color
                     <input type="text">
                 </label>
-
-
                 <div class="grupo">
                     <p>Nu. Torre</p>
                     <label><input type="radio" name="torre2" checked> T-001</label>
                     <label><input type="radio" name="torre2"> T-002</label>
                     <label><input type="radio" name="torre2"> T-003</label>
                 </div>
-
 
                 <div class="grupo">
                     <p>Nu. Piso</p>
@@ -187,7 +173,6 @@
                     <label><input type="radio" name="piso2"> P3</label>
                 </div>
 
-
                 <div class="grupo">
                     <p>Nu. Apartamento</p>
                     <label><input type="radio" name="apto2" checked> 001</label>
@@ -195,16 +180,16 @@
                     <label><input type="radio" name="apto2"> 003</label>
                 </div>
 
-
                 <div class="grupo">
                     <p>Residente</p>
-                    <label><input type="radio" name="residente2" checked> Laura Molina</label>
-                    <label><input type="radio" name="residente2"> Nikole Pinto</label>
+                    <label><input type="radio" name="residente2" checked> Nikole Pinto</label>
                     <label><input type="radio" name="residente2"> Gabriel Diaz</label>
+                    <label><input type="radio" name="residente2"> Jorge Esteban</label>
                 </div>
             </div>
             <button class="guardar">⇩</button>
         </div>
     </div>
 </body>
+
 </html>
