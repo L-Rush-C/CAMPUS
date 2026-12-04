@@ -37,12 +37,17 @@ body {
 /*el estilo de las letras del lateral derecho superior*/
 .resumen-pagos {
     display: flex;
+    justify-content: right;
     flex-direction: column;
     align-items: flex-start;
     font-size: 16px;
     font-weight: 600;
     color: #9aa0ac;
     line-height: 1.4;
+    
+}
+.resumen-pagos span {
+    margin-left:auto;
 }
 
 /*le da la forma a la tabla blanca interior*/
@@ -91,8 +96,9 @@ todas conforman y le dan el estilo la forma a la tabla de pagos*/
 }
 
 .horizonte {
-    display: inline-flex;
+    display: flex;
     align-items: center;
+    justify-content: right;
     gap: 6px;
     white-space: nowrap;
 }
@@ -127,6 +133,7 @@ todas conforman y le dan el estilo la forma a la tabla de pagos*/
     align-items: center;
     justify-content: center;
     text-decoration: none;
+    margin: 0;
 }
 
 /*funciona para la pantalla que se abre de info*/
@@ -435,7 +442,6 @@ todas conforman y le dan el estilo la forma a la tabla de pagos*/
 .btn-cancelar-modal {
     background: #d9d9d9;
     color: #ffffff;
-    border: 2px solid #3b9ef5;
 }
 
 .btn-aceptar-modal {
