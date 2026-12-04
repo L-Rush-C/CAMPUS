@@ -110,7 +110,8 @@
   display: none;
 }
 
-#modal-guardado:checked ~ .contenido .fila-guardada {
+#modal-guardado:checked ~ .contenido .fila-guardada,
+#modal-eliminar:checked ~ .contenido .fila-guardada {
   display: table-row;
 }
 
@@ -152,7 +153,8 @@
   z-index: 1000;
 }
 
-#modal-abierto:checked ~ .overlay-modal {
+#modal-abierto:checked ~ .overlay-modal,
+#modal-eliminar:checked ~ .overlay-eliminar {
   display: flex;
 }
 
@@ -340,4 +342,53 @@
 
 .btn-confirmar:hover {
   background: #56aa95;
+}
+
+.modal-eliminar {
+  background: #ffffff;
+  border-radius: 14px;
+  width: 440px;
+  padding: 26px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.modal-eliminar p {
+  font-size: 17px;
+  color: #374151;
+  font-weight: 500;
+}
+
+.acciones-eliminar {
+  display: flex;
+  gap: 16px;
+}
+
+.btn-cancelar-eliminar,
+.btn-aceptar-eliminar {
+  flex: 1;
+  padding: 12px 0;
+  border-radius: 8px;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 500;
+  text-align: center;
+  cursor: pointer;
+}
+
+.btn-cancelar-eliminar {
+  background: #cccccc;
+}
+
+.btn-cancelar-eliminar:hover {
+  background: #b8b8b8;
+}
+
+.btn-aceptar-eliminar {
+  background: #ff7f7f;
+}
+
+.btn-aceptar-eliminar:hover {
+  background: #f06868;
 }

@@ -12,6 +12,7 @@
   <input type="radio" name="estado-modal" id="modal-cerrado" class="toggle-oculto" checked>
   <input type="radio" name="estado-modal" id="modal-abierto" class="toggle-oculto">
   <input type="radio" name="estado-modal" id="modal-guardado" class="toggle-oculto">
+  <input type="radio" name="estado-modal" id="modal-eliminar" class="toggle-oculto">
 
   <aside class="barra-lateral">
     <nav class="menu">
@@ -69,7 +70,7 @@
             <td>12:56pm</td>
             <td class="celda-acciones">
               <button type="button" class="btn-editar">I</button>
-              <button type="button" class="btn-eliminar">X</button>
+              <label for="modal-eliminar" class="btn-eliminar">X</label>
             </td>
           </tr>
         </tbody>
@@ -156,6 +157,16 @@
         </div>
 
         <label for="modal-guardado" class="btn-confirmar">Confirmar</label>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay overlay-eliminar">
+    <div class="modal-eliminar">
+      <p>Seguro quieres eliminar este asistencia?</p>
+      <div class="acciones-eliminar">
+        <label for="modal-guardado" class="btn-cancelar-eliminar">Cancelar</label>
+        <label for="modal-cerrado" class="btn-aceptar-eliminar">Aceptar</label>
       </div>
     </div>
   </div>
