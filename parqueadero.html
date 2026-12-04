@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tablero de Parqueadero</title>
+  <link rel="stylesheet" href="estilos/barra.css">
+  <link rel="stylesheet" href="estilos/parqueadero.css">
+</head>
+<body>
+  <aside class="barra-lateral">
+    <nav class="menu">
+      <a href="incio.html" class="enlace">Inicio</a>
+      <a href="pagos.html" class="enlace">Pagos</a>
+      <a href="rresidentes.html" class="enlace">Registrar Residente</a>
+      <a href="bicicletas.html" class="enlace">Bicicletas</a>
+      <a href="rvisitantes.html" class="enlace">Registrar Visitante</a>
+      <a href="torresaptos.html" class="enlace">Torres/Aptos</a>
+      <a href="reportes.html" class="enlace">Gestion reportes</a>
+      <a href="zonas.html" class="enlace">Zonas comunes</a>
+      <details class="grupo-vehiculos" open>
+        <summary class="enlace enlace-vehiculos">Vehiculos</summary>
+        <div class="submenu-vehiculos">
+          <a class="subenlace" href="vehiculo.html">R. Vehiculos</a>
+          <a class="subenlace" href="parqueadero.html">Parqueadero</a>
+        </div>
+      </details>
+      <a href="usuarios.html" class="enlace">Usuarios</a>
+    </nav>
+    <button type="button" class="boton-salir">Salir</button>
+  </aside>
+
+  <main class="contenido-parqueadero">
+    <header class="encabezado-parqueadero">
+      <h1>Tablero de parqueadero por grupos</h1>
+      <p>Gestion de zonas por grupo</p>
+    </header>
+
+    <section class="encabezado-grupo" aria-labelledby="titulo-grupo-a">
+      <div class="datos-grupo">
+        <div class="titulo-grupo">
+          <h2 id="titulo-grupo-a">Grupo A</h2>
+          <button type="button" class="boton-editar-grupo">Editar</button>
+        </div>
+        <p>1 zona libre</p>
+      </div>
+      <div class="acciones-grupo">
+        <span class="resumen-zonas">1 zonas libres</span>
+        <label class="solo-lectores" for="buscar-zonas">Buscar zonas</label>
+        <input id="buscar-zonas" type="search" placeholder="Buscar...">
+        <a class="boton-nuevo-grupo" href="#nuevo-grupo">+ Nuevo grupo</a>
+      </div>
+    </section>
+
+    <section class="rejilla-zonas" aria-label="Zonas del grupo A">
+      <article class="tarjeta-zona zona-libre">
+        <header class="encabezado-zona">
+          <h3>Zona 01</h3>
+          <span class="estado-zona estado-libre">Libre</span>
+        </header>
+        <div class="cuerpo-zona cuerpo-zona-libre">
+          <button type="button" class="boton-crear-reserva" aria-label="Agregar reserva a Zona 01">+</button>
+        </div>
+      </article>
+
+      <article class="tarjeta-zona">
+        <header class="encabezado-zona">
+          <h3>Zona 02</h3>
+          <span class="estado-zona estado-reservado">Reservada</span>
+          <button type="button" class="boton-eliminar-zona">Eliminar</button>
+        </header>
+        <div class="cuerpo-zona">
+          <div class="datos-zona">
+            <div><span>Reservada para</span><strong>Samuel Torres</strong></div>
+            <div><span>Vehiculo</span><strong>Carro</strong></div>
+            <div><span>Placa</span><strong>POO-26F</strong></div>
+          </div>
+          <div class="acciones-zona">
+            <button type="button" class="boton-ver-zona">Ver</button>
+            <span>Zona reservada sin vehículo</span>
+            <button type="button" class="boton-agregar-zona">Agregar</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="tarjeta-zona">
+        <header class="encabezado-zona">
+          <h3>Zona 03</h3>
+          <span class="estado-zona estado-reservado">Reservada</span>
+          <button type="button" class="boton-eliminar-zona">Eliminar</button>
+        </header>
+        <div class="cuerpo-zona">
+          <div class="datos-zona">
+            <div><span>Reservada para</span><strong>Daniel Rocha</strong></div>
+            <div><span>Vehiculo</span><strong>Moto</strong></div>
+            <div><span>Placa</span><strong>JAV-18V</strong></div>
+          </div>
+          <div class="acciones-zona">
+            <button type="button" class="boton-ver-zona">Ver</button>
+            <span>2:12</span>
+            <button type="button" class="boton-quitar-zona">Quitar</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="tarjeta-zona">
+        <header class="encabezado-zona">
+          <h3>Zona 04</h3>
+          <span class="estado-zona estado-ocupado">Ocupado</span>
+          <button type="button" class="boton-eliminar-zona">Eliminar</button>
+        </header>
+        <div class="cuerpo-zona">
+          <div class="datos-zona">
+            <div><span>Ocupado por</span><strong>Tomas martin</strong></div>
+            <div><span>Vehiculo</span><strong>Carro</strong></div>
+            <div><span>Placa</span><strong>PYA-561</strong></div>
+          </div>
+          <div class="acciones-zona">
+            <button type="button" class="boton-ver-zona">Ver</button>
+            <span>1:24:57</span>
+            <button type="button" class="boton-quitar-zona">Quitar</button>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <div class="modal-nuevo-grupo" id="nuevo-grupo">
+    <a class="fondo-modal-grupo" href="#" aria-label="Cerrar ventana de nuevo grupo"></a>
+    <section class="panel-modal-grupo" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-grupo">
+      <span class="indicador-apartado-grupo" aria-hidden="true">+</span>
+      <a class="cerrar-modal-grupo" href="#" aria-label="Cerrar ventana">×</a>
+      <h2 class="solo-lectores" id="titulo-modal-grupo">Nuevo grupo</h2>
+      <div class="campos-modal-grupo">
+        <label>
+          <span>Nombre</span>
+          <input type="text" value="Grupo B">
+        </label>
+        <label>
+          <span>Cantidad zonas</span>
+          <span class="entrada-cantidad">
+            <input type="number" value="4" min="1">
+          </span>
+        </label>
+      </div>
+      <button class="boton-confirmar-grupo" type="button" aria-label="Guardar grupo">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 3v11m0 0 4-4m-4 4-4-4M5 14v6h14v-6"></path>
+        </svg>
+      </button>
+    </section>
+  </div>
+</body>
+</html>

@@ -21,8 +21,8 @@
       <details class="grupo-vehiculos" open>
         <summary class="enlace enlace-vehiculos">Vehiculos</summary>
         <div class="submenu-vehiculos">
-          <span class="subenlace subenlace-activo" aria-current="page">R. Vehiculos</span>
-          <span class="subenlace">Parqueadero</span>
+          <a class="subenlace" href="vehiculo.html">R. Vehiculos</a>
+          <a class="subenlace" href="parqueadero.html">Parqueadero</a>
         </div>
       </details>
       <a href="usuarios.html" class="enlace">Usuarios</a>
@@ -38,7 +38,7 @@
       <div class="controles-superiores">
         <p class="resumen-registros">X registros</p>
         <div class="acciones-superiores">
-          <span class="campo-busqueda" aria-hidden="true">Buscar..</span>
+          <input id="buscar-residente" class="campo-busqueda" type="search" placeholder="Buscar...">
           <a class="boton-nuevo" href="#nuevo-vehiculo">+ Nuevo Vehiculo</a>
         </div>
       </div>
@@ -62,7 +62,7 @@
             <td>1021318951</td>
             <td>carro</td>
             <td>FOQ-264</td>
-            <td class="acciones-fila"><span class="icono-accion accion-editar" aria-hidden="true">I</span><span class="icono-accion accion-eliminar" aria-hidden="true">X</span></td>
+            <td class="acciones-fila"><a class="icono-accion accion-editar" href="#detalle-vehiculo-tomas" aria-label="Ver detalles del vehículo de Tomas Martin">|</a><a class="icono-accion accion-eliminar" href="#confirmar-eliminacion-vehiculo" aria-label="Mostrar confirmación para eliminar vehículo">X</a></td>
           </tr>
           <tr>
             <td>jorge</td>
@@ -70,7 +70,7 @@
             <td>1022413242</td>
             <td>moto</td>
             <td>FZE-221</td>
-            <td class="acciones-fila"><span class="icono-accion accion-editar" aria-hidden="true">I</span><span class="icono-accion accion-eliminar" aria-hidden="true">X</span></td>
+            <td class="acciones-fila"><a class="icono-accion accion-editar" href="#detalle-vehiculo-jorge" aria-label="Ver detalles del vehículo de Jorge Perez">|</a><a class="icono-accion accion-eliminar" href="#confirmar-eliminacion-vehiculo" aria-label="Mostrar confirmación para eliminar vehículo">X</a></td>
           </tr>
           <tr>
             <td>samuel</td>
@@ -78,7 +78,7 @@
             <td>3101914242</td>
             <td>carro</td>
             <td>POO-26F</td>
-            <td class="acciones-fila"><span class="icono-accion accion-editar" aria-hidden="true">I</span><span class="icono-accion accion-eliminar" aria-hidden="true">X</span></td>
+            <td class="acciones-fila"><a class="icono-accion accion-editar" href="#detalle-vehiculo-samuel" aria-label="Ver detalles del vehículo de Samuel Torres">|</a><a class="icono-accion accion-eliminar" href="#confirmar-eliminacion-vehiculo" aria-label="Mostrar confirmación para eliminar vehículo">X</a></td>
           </tr>
         </tbody>
       </table>
@@ -101,19 +101,19 @@
         </label>
         <label class="campo-vehiculo">
           <span>Color</span>
-          <input type="text" value="Negro">
+          <input type="text" placeholder="Negro">
         </label>
         <label class="campo-vehiculo">
           <span>Modelo</span>
-          <input type="text" value="Corolla">
+          <input type="text" placeholder="Corolla">
         </label>
         <label class="campo-vehiculo">
           <span>Marca</span>
-          <input type="text" value="Toyota">
+          <input type="text" placeholder="Toyota">
         </label>
         <label class="campo-vehiculo">
           <span>Nu. Placa</span>
-          <input type="text" value="FOQ-264">
+          <input type="text" placeholder="FOQ-264">
         </label>
       </div>
 
@@ -131,7 +131,7 @@
             <tbody>
               <tr><td>Tomas</td><td>Martin</td><td>10317194921</td><td>Moto</td><td>POO-029</td><td><input type="checkbox" aria-label="Seleccionar visitante Tomas Martin"></td></tr>
               <tr><td>Daniel</td><td>rocha</td><td>1230187390</td><td>Carro</td><td>FOO-C61</td><td><input type="checkbox" aria-label="Seleccionar visitante Daniel Rocha"></td></tr>
-              <tr><td>Juan</td><td>patiño</td><td>789567345</td><td>Moto</td><td>YUA-234</td><td><input type="checkbox" aria-label="Seleccionar visitante Juan Patiño" checked></td></tr>
+              <tr><td>Juan</td><td>patiño</td><td>789567345</td><td>Moto</td><td>YUA-234</td><td><input type="checkbox" aria-label="Seleccionar visitante Juan Patiño"></td></tr>
             </tbody>
           </table>
         </div>
@@ -157,6 +157,286 @@
         </div>
       </section>
       <button class="boton-agregar-vehiculo" type="button">Agregar</button>
+    </section>
+  </div>
+  <div class="modal-detalle-vehiculo" id="detalle-vehiculo-tomas">
+    <a class="fondo-detalle-vehiculo" href="#" aria-label="Cerrar detalle del vehículo"></a>
+    <section class="panel-detalle-vehiculo" role="dialog" aria-modal="true" aria-labelledby="titulo-detalle-vehiculo-tomas">
+      <a class="cerrar-detalle-vehiculo" href="#" aria-label="Cerrar detalle">×</a>
+      <h2 class="solo-lectores" id="titulo-detalle-vehiculo-tomas">Detalle del vehículo de Tomas Martin</h2>
+      <div class="campos-superiores-detalle-vehiculo">
+        <div class="campo-superior-detalle-vehiculo"><span>Tipo Vehículo</span><strong>carro</strong></div>
+        <div class="campo-superior-detalle-vehiculo"><span>Nu. Placa</span><strong>FOQ-264</strong></div>
+        <div class="campo-superior-detalle-vehiculo"><span>Color</span><strong>No registrado</strong></div>
+      </div>
+      <div class="grupos-detalle-vehiculo">
+        <section class="grupo-detalle-vehiculo" aria-label="Torre">
+          <h3>Torre</h3>
+          <span class="opcion-detalle-vehiculo seleccionada"><span class="indicador-detalle-vehiculo"></span>T-001</span>
+          <span class="opcion-detalle-vehiculo"><span class="indicador-detalle-vehiculo"></span>T-002</span>
+          <span class="opcion-detalle-vehiculo"><span class="indicador-detalle-vehiculo"></span>T-003</span>
+        </section>
+        <section class="grupo-detalle-vehiculo" aria-label="Apartamento">
+          <h3>Apartamento</h3>
+          <span class="opcion-detalle-vehiculo seleccionada"><span class="indicador-detalle-vehiculo"></span>001</span>
+          <span class="opcion-detalle-vehiculo"><span class="indicador-detalle-vehiculo"></span>002</span>
+          <span class="opcion-detalle-vehiculo"><span class="indicador-detalle-vehiculo"></span>003</span>
+        </section>
+        <section class="grupo-detalle-vehiculo grupo-residentes-detalle-vehiculo" aria-label="Residente">
+          <h3>Residente</h3>
+          <span class="opcion-detalle-vehiculo seleccionada"><span class="indicador-detalle-vehiculo"></span>Tomas Martin</span>
+          <span class="opcion-detalle-vehiculo"><span class="indicador-detalle-vehiculo"></span>Jorge Perez</span>
+          <span class="opcion-detalle-vehiculo"><span class="indicador-detalle-vehiculo"></span>Samuel Torres</span>
+        </section>
+      </div>
+      <a class="boton-editar-detalle" href="#editar-vehiculo-tomas" aria-label="Editar vehículo">✎</a>
+    </section>
+  </div>
+  <div class="modal-detalle-vehiculo modal-edicion-vehiculo" id="editar-vehiculo-tomas">
+    <a class="fondo-detalle-vehiculo" href="vehiculo.html#detalle-vehiculo-tomas" aria-label="Descartar cambios y volver al detalle"></a>
+    <section class="panel-detalle-vehiculo panel-edicion-detalle-vehiculo" role="dialog" aria-modal="true" aria-labelledby="titulo-edicion-vehiculo-tomas">
+      <a class="cerrar-detalle-vehiculo" href="vehiculo.html#detalle-vehiculo-tomas" aria-label="Descartar cambios y volver al detalle">×</a>
+      <h2 class="solo-lectores" id="titulo-edicion-vehiculo-tomas">Editar vehículo de Tomas Martin</h2>
+      <div class="campos-superiores-detalle-vehiculo">
+        <label class="campo-superior-edicion-vehiculo">
+          <span>Tipo Vehículo</span>
+          <select aria-label="Tipo de vehículo">
+            <option selected>carro</option>
+            <option>moto</option>
+            <option>bicicleta</option>
+          </select>
+        </label>
+        <label class="campo-superior-edicion-vehiculo">
+          <span>Nu. Placa</span>
+          <input type="text" value="FOQ-264" aria-label="Número de placa">
+        </label>
+        <label class="campo-superior-edicion-vehiculo">
+          <span>Color</span>
+          <input type="text" placeholder="No registrado" aria-label="Color">
+        </label>
+      </div>
+      <div class="grupos-detalle-vehiculo grupos-edicion-vehiculo">
+        <fieldset class="grupo-detalle-vehiculo">
+          <legend>Torre</legend>
+          <input class="radio-edicion-vehiculo" id="torre-tomas-001" name="torre-tomas" type="radio" value="T-001" checked>
+          <label class="opcion-edicion-vehiculo" for="torre-tomas-001"><span class="indicador-detalle-vehiculo"></span>T-001</label>
+          <input class="radio-edicion-vehiculo" id="torre-tomas-002" name="torre-tomas" type="radio" value="T-002">
+          <label class="opcion-edicion-vehiculo" for="torre-tomas-002"><span class="indicador-detalle-vehiculo"></span>T-002</label>
+          <input class="radio-edicion-vehiculo" id="torre-tomas-003" name="torre-tomas" type="radio" value="T-003">
+          <label class="opcion-edicion-vehiculo" for="torre-tomas-003"><span class="indicador-detalle-vehiculo"></span>T-003</label>
+        </fieldset>
+        <fieldset class="grupo-detalle-vehiculo">
+          <legend>Apartamento</legend>
+          <input class="radio-edicion-vehiculo" id="apto-tomas-001" name="apartamento-tomas" type="radio" value="001" checked>
+          <label class="opcion-edicion-vehiculo" for="apto-tomas-001"><span class="indicador-detalle-vehiculo"></span>001</label>
+          <input class="radio-edicion-vehiculo" id="apto-tomas-002" name="apartamento-tomas" type="radio" value="002">
+          <label class="opcion-edicion-vehiculo" for="apto-tomas-002"><span class="indicador-detalle-vehiculo"></span>002</label>
+          <input class="radio-edicion-vehiculo" id="apto-tomas-003" name="apartamento-tomas" type="radio" value="003">
+          <label class="opcion-edicion-vehiculo" for="apto-tomas-003"><span class="indicador-detalle-vehiculo"></span>003</label>
+        </fieldset>
+        <fieldset class="grupo-detalle-vehiculo grupo-residentes-detalle-vehiculo">
+          <legend>Residente</legend>
+          <input class="radio-edicion-vehiculo" id="residente-tomas" name="residente-tomas" type="radio" value="Tomas Martin" checked>
+          <label class="opcion-edicion-vehiculo" for="residente-tomas"><span class="indicador-detalle-vehiculo"></span>Tomas Martin</label>
+          <input class="radio-edicion-vehiculo" id="residente-jorge-tomas" name="residente-tomas" type="radio" value="Jorge Perez">
+          <label class="opcion-edicion-vehiculo" for="residente-jorge-tomas"><span class="indicador-detalle-vehiculo"></span>Jorge Perez</label>
+          <input class="radio-edicion-vehiculo" id="residente-samuel-tomas" name="residente-tomas" type="radio" value="Samuel Torres">
+          <label class="opcion-edicion-vehiculo" for="residente-samuel-tomas"><span class="indicador-detalle-vehiculo"></span>Samuel Torres</label>
+        </fieldset>
+      </div>
+      <div class="acciones-edicion-vehiculo">
+        <a class="boton-guardar-edicion-vehiculo" href="vehiculo.html#detalle-vehiculo-tomas" aria-label="Guardar sin conservar los cambios">✓</a>
+      </div>
+    </section>
+  </div>
+  <div class="modal-detalle-vehiculo" id="detalle-vehiculo-jorge">
+    <a class="fondo-detalle-vehiculo" href="#" aria-label="Cerrar detalle del vehículo"></a>
+    <section class="panel-detalle-vehiculo" role="dialog" aria-modal="true" aria-labelledby="titulo-detalle-vehiculo-jorge">
+      <a class="cerrar-detalle-vehiculo" href="#" aria-label="Cerrar detalle">×</a>
+      <h2 class="solo-lectores" id="titulo-detalle-vehiculo-jorge">Detalle del vehículo de Jorge Perez</h2>
+      <div class="campos-superiores-detalle-vehiculo">
+        <div class="campo-superior-detalle-vehiculo"><span>Tipo Vehículo</span><strong>moto</strong></div>
+        <div class="campo-superior-detalle-vehiculo"><span>Nu. Placa</span><strong>FZE-221</strong></div>
+        <div class="campo-superior-detalle-vehiculo"><span>Color</span><strong>No registrado</strong></div>
+      </div>
+      <div class="grupos-detalle-vehiculo">
+        <section class="grupo-detalle-vehiculo" aria-label="Torre">
+          <h3>Torre</h3>
+          <span class="opcion-detalle-vehiculo seleccionada"><span class="indicador-detalle-vehiculo"></span>T-001</span>
+          <span class="opcion-detalle-vehiculo"><span class="indicador-detalle-vehiculo"></span>T-002</span>
+          <span class="opcion-detalle-vehiculo"><span class="indicador-detalle-vehiculo"></span>T-003</span>
+        </section>
+        <section class="grupo-detalle-vehiculo" aria-label="Apartamento">
+          <h3>Apartamento</h3>
+          <span class="opcion-detalle-vehiculo seleccionada"><span class="indicador-detalle-vehiculo"></span>001</span>
+          <span class="opcion-detalle-vehiculo"><span class="indicador-detalle-vehiculo"></span>002</span>
+          <span class="opcion-detalle-vehiculo"><span class="indicador-detalle-vehiculo"></span>003</span>
+        </section>
+        <section class="grupo-detalle-vehiculo grupo-residentes-detalle-vehiculo" aria-label="Residente">
+          <h3>Residente</h3>
+          <span class="opcion-detalle-vehiculo"><span class="indicador-detalle-vehiculo"></span>Tomas Martin</span>
+          <span class="opcion-detalle-vehiculo seleccionada"><span class="indicador-detalle-vehiculo"></span>Jorge Perez</span>
+          <span class="opcion-detalle-vehiculo"><span class="indicador-detalle-vehiculo"></span>Samuel Torres</span>
+        </section>
+      </div>
+      <a class="boton-editar-detalle" href="#editar-vehiculo-jorge" aria-label="Editar vehículo">✎</a>
+    </section>
+  </div>
+  <div class="modal-detalle-vehiculo modal-edicion-vehiculo" id="editar-vehiculo-jorge">
+    <a class="fondo-detalle-vehiculo" href="vehiculo.html#detalle-vehiculo-jorge" aria-label="Descartar cambios y volver al detalle"></a>
+    <section class="panel-detalle-vehiculo panel-edicion-detalle-vehiculo" role="dialog" aria-modal="true" aria-labelledby="titulo-edicion-vehiculo-jorge">
+      <a class="cerrar-detalle-vehiculo" href="vehiculo.html#detalle-vehiculo-jorge" aria-label="Descartar cambios y volver al detalle">×</a>
+      <h2 class="solo-lectores" id="titulo-edicion-vehiculo-jorge">Editar vehículo de Jorge Perez</h2>
+      <div class="campos-superiores-detalle-vehiculo">
+        <label class="campo-superior-edicion-vehiculo">
+          <span>Tipo Vehículo</span>
+          <select aria-label="Tipo de vehículo">
+            <option>carro</option>
+            <option selected>moto</option>
+            <option>bicicleta</option>
+          </select>
+        </label>
+        <label class="campo-superior-edicion-vehiculo">
+          <span>Nu. Placa</span>
+          <input type="text" value="FZE-221" aria-label="Número de placa">
+        </label>
+        <label class="campo-superior-edicion-vehiculo">
+          <span>Color</span>
+          <input type="text" placeholder="No registrado" aria-label="Color">
+        </label>
+      </div>
+      <div class="grupos-detalle-vehiculo grupos-edicion-vehiculo">
+        <fieldset class="grupo-detalle-vehiculo">
+          <legend>Torre</legend>
+          <input class="radio-edicion-vehiculo" id="torre-jorge-001" name="torre-jorge" type="radio" value="T-001" checked>
+          <label class="opcion-edicion-vehiculo" for="torre-jorge-001"><span class="indicador-detalle-vehiculo"></span>T-001</label>
+          <input class="radio-edicion-vehiculo" id="torre-jorge-002" name="torre-jorge" type="radio" value="T-002">
+          <label class="opcion-edicion-vehiculo" for="torre-jorge-002"><span class="indicador-detalle-vehiculo"></span>T-002</label>
+          <input class="radio-edicion-vehiculo" id="torre-jorge-003" name="torre-jorge" type="radio" value="T-003">
+          <label class="opcion-edicion-vehiculo" for="torre-jorge-003"><span class="indicador-detalle-vehiculo"></span>T-003</label>
+        </fieldset>
+        <fieldset class="grupo-detalle-vehiculo">
+          <legend>Apartamento</legend>
+          <input class="radio-edicion-vehiculo" id="apto-jorge-001" name="apartamento-jorge" type="radio" value="001" checked>
+          <label class="opcion-edicion-vehiculo" for="apto-jorge-001"><span class="indicador-detalle-vehiculo"></span>001</label>
+          <input class="radio-edicion-vehiculo" id="apto-jorge-002" name="apartamento-jorge" type="radio" value="002">
+          <label class="opcion-edicion-vehiculo" for="apto-jorge-002"><span class="indicador-detalle-vehiculo"></span>002</label>
+          <input class="radio-edicion-vehiculo" id="apto-jorge-003" name="apartamento-jorge" type="radio" value="003">
+          <label class="opcion-edicion-vehiculo" for="apto-jorge-003"><span class="indicador-detalle-vehiculo"></span>003</label>
+        </fieldset>
+        <fieldset class="grupo-detalle-vehiculo grupo-residentes-detalle-vehiculo">
+          <legend>Residente</legend>
+          <input class="radio-edicion-vehiculo" id="residente-tomas-jorge" name="residente-jorge" type="radio" value="Tomas Martin">
+          <label class="opcion-edicion-vehiculo" for="residente-tomas-jorge"><span class="indicador-detalle-vehiculo"></span>Tomas Martin</label>
+          <input class="radio-edicion-vehiculo" id="residente-jorge" name="residente-jorge" type="radio" value="Jorge Perez" checked>
+          <label class="opcion-edicion-vehiculo" for="residente-jorge"><span class="indicador-detalle-vehiculo"></span>Jorge Perez</label>
+          <input class="radio-edicion-vehiculo" id="residente-samuel-jorge" name="residente-jorge" type="radio" value="Samuel Torres">
+          <label class="opcion-edicion-vehiculo" for="residente-samuel-jorge"><span class="indicador-detalle-vehiculo"></span>Samuel Torres</label>
+        </fieldset>
+      </div>
+      <div class="acciones-edicion-vehiculo">
+        <a class="boton-guardar-edicion-vehiculo" href="vehiculo.html#detalle-vehiculo-jorge" aria-label="Guardar sin conservar los cambios">✓</a>
+      </div>
+    </section>
+  </div>
+  <div class="modal-detalle-vehiculo" id="detalle-vehiculo-samuel">
+    <a class="fondo-detalle-vehiculo" href="#" aria-label="Cerrar detalle del vehículo"></a>
+    <section class="panel-detalle-vehiculo" role="dialog" aria-modal="true" aria-labelledby="titulo-detalle-vehiculo-samuel">
+      <a class="cerrar-detalle-vehiculo" href="#" aria-label="Cerrar detalle">×</a>
+      <h2 class="solo-lectores" id="titulo-detalle-vehiculo-samuel">Detalle del vehículo de Samuel Torres</h2>
+      <div class="campos-superiores-detalle-vehiculo">
+        <div class="campo-superior-detalle-vehiculo"><span>Tipo Vehículo</span><strong>carro</strong></div>
+        <div class="campo-superior-detalle-vehiculo"><span>Nu. Placa</span><strong>POO-26F</strong></div>
+        <div class="campo-superior-detalle-vehiculo"><span>Color</span><strong>No registrado</strong></div>
+      </div>
+      <div class="grupos-detalle-vehiculo">
+        <section class="grupo-detalle-vehiculo" aria-label="Torre">
+          <h3>Torre</h3>
+          <span class="opcion-detalle-vehiculo seleccionada"><span class="indicador-detalle-vehiculo"></span>T-001</span>
+          <span class="opcion-detalle-vehiculo"><span class="indicador-detalle-vehiculo"></span>T-002</span>
+          <span class="opcion-detalle-vehiculo"><span class="indicador-detalle-vehiculo"></span>T-003</span>
+        </section>
+        <section class="grupo-detalle-vehiculo" aria-label="Apartamento">
+          <h3>Apartamento</h3>
+          <span class="opcion-detalle-vehiculo seleccionada"><span class="indicador-detalle-vehiculo"></span>001</span>
+          <span class="opcion-detalle-vehiculo"><span class="indicador-detalle-vehiculo"></span>002</span>
+          <span class="opcion-detalle-vehiculo"><span class="indicador-detalle-vehiculo"></span>003</span>
+        </section>
+        <section class="grupo-detalle-vehiculo grupo-residentes-detalle-vehiculo" aria-label="Residente">
+          <h3>Residente</h3>
+          <span class="opcion-detalle-vehiculo"><span class="indicador-detalle-vehiculo"></span>Tomas Martin</span>
+          <span class="opcion-detalle-vehiculo"><span class="indicador-detalle-vehiculo"></span>Jorge Perez</span>
+          <span class="opcion-detalle-vehiculo seleccionada"><span class="indicador-detalle-vehiculo"></span>Samuel Torres</span>
+        </section>
+      </div>
+      <a class="boton-editar-detalle" href="#editar-vehiculo-samuel" aria-label="Editar vehículo">✎</a>
+    </section>
+  </div>
+  <div class="modal-detalle-vehiculo modal-edicion-vehiculo" id="editar-vehiculo-samuel">
+    <a class="fondo-detalle-vehiculo" href="vehiculo.html#detalle-vehiculo-samuel" aria-label="Descartar cambios y volver al detalle"></a>
+    <section class="panel-detalle-vehiculo panel-edicion-detalle-vehiculo" role="dialog" aria-modal="true" aria-labelledby="titulo-edicion-vehiculo-samuel">
+      <a class="cerrar-detalle-vehiculo" href="vehiculo.html#detalle-vehiculo-samuel" aria-label="Descartar cambios y volver al detalle">×</a>
+      <h2 class="solo-lectores" id="titulo-edicion-vehiculo-samuel">Editar vehículo de Samuel Torres</h2>
+      <div class="campos-superiores-detalle-vehiculo">
+        <label class="campo-superior-edicion-vehiculo">
+          <span>Tipo Vehículo</span>
+          <select aria-label="Tipo de vehículo">
+            <option selected>carro</option>
+            <option>moto</option>
+            <option>bicicleta</option>
+          </select>
+        </label>
+        <label class="campo-superior-edicion-vehiculo">
+          <span>Nu. Placa</span>
+          <input type="text" value="POO-26F" aria-label="Número de placa">
+        </label>
+        <label class="campo-superior-edicion-vehiculo">
+          <span>Color</span>
+          <input type="text" placeholder="No registrado" aria-label="Color">
+        </label>
+      </div>
+      <div class="grupos-detalle-vehiculo grupos-edicion-vehiculo">
+        <fieldset class="grupo-detalle-vehiculo">
+          <legend>Torre</legend>
+          <input class="radio-edicion-vehiculo" id="torre-samuel-001" name="torre-samuel" type="radio" value="T-001" checked>
+          <label class="opcion-edicion-vehiculo" for="torre-samuel-001"><span class="indicador-detalle-vehiculo"></span>T-001</label>
+          <input class="radio-edicion-vehiculo" id="torre-samuel-002" name="torre-samuel" type="radio" value="T-002">
+          <label class="opcion-edicion-vehiculo" for="torre-samuel-002"><span class="indicador-detalle-vehiculo"></span>T-002</label>
+          <input class="radio-edicion-vehiculo" id="torre-samuel-003" name="torre-samuel" type="radio" value="T-003">
+          <label class="opcion-edicion-vehiculo" for="torre-samuel-003"><span class="indicador-detalle-vehiculo"></span>T-003</label>
+        </fieldset>
+        <fieldset class="grupo-detalle-vehiculo">
+          <legend>Apartamento</legend>
+          <input class="radio-edicion-vehiculo" id="apto-samuel-001" name="apartamento-samuel" type="radio" value="001" checked>
+          <label class="opcion-edicion-vehiculo" for="apto-samuel-001"><span class="indicador-detalle-vehiculo"></span>001</label>
+          <input class="radio-edicion-vehiculo" id="apto-samuel-002" name="apartamento-samuel" type="radio" value="002">
+          <label class="opcion-edicion-vehiculo" for="apto-samuel-002"><span class="indicador-detalle-vehiculo"></span>002</label>
+          <input class="radio-edicion-vehiculo" id="apto-samuel-003" name="apartamento-samuel" type="radio" value="003">
+          <label class="opcion-edicion-vehiculo" for="apto-samuel-003"><span class="indicador-detalle-vehiculo"></span>003</label>
+        </fieldset>
+        <fieldset class="grupo-detalle-vehiculo grupo-residentes-detalle-vehiculo">
+          <legend>Residente</legend>
+          <input class="radio-edicion-vehiculo" id="residente-tomas-samuel" name="residente-samuel" type="radio" value="Tomas Martin">
+          <label class="opcion-edicion-vehiculo" for="residente-tomas-samuel"><span class="indicador-detalle-vehiculo"></span>Tomas Martin</label>
+          <input class="radio-edicion-vehiculo" id="residente-jorge-samuel" name="residente-samuel" type="radio" value="Jorge Perez">
+          <label class="opcion-edicion-vehiculo" for="residente-jorge-samuel"><span class="indicador-detalle-vehiculo"></span>Jorge Perez</label>
+          <input class="radio-edicion-vehiculo" id="residente-samuel" name="residente-samuel" type="radio" value="Samuel Torres" checked>
+          <label class="opcion-edicion-vehiculo" for="residente-samuel"><span class="indicador-detalle-vehiculo"></span>Samuel Torres</label>
+        </fieldset>
+      </div>
+      <div class="acciones-edicion-vehiculo">
+        <a class="boton-guardar-edicion-vehiculo" href="vehiculo.html#detalle-vehiculo-samuel" aria-label="Guardar sin conservar los cambios">✓</a>
+      </div>
+    </section>
+  </div>
+  <div class="modal-eliminacion" id="confirmar-eliminacion-vehiculo">
+    <a class="modal-eliminacion-fondo" href="#" aria-label="Cerrar confirmación"></a>
+    <section class="confirmacion-eliminacion" role="dialog" aria-modal="true" aria-labelledby="mensaje-eliminacion-vehiculo">
+      <p id="mensaje-eliminacion-vehiculo">Seguro quieres eliminar este vehiculo?</p>
+      <div class="acciones-confirmacion">
+        <a class="boton-confirmacion boton-cancelar" href="#">Cancelar</a>
+        <a class="boton-confirmacion boton-aceptar" href="#">Aceptar</a>
+      </div>
     </section>
   </div>
 </body>

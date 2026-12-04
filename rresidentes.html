@@ -32,7 +32,7 @@
                 <p class="subtitulo">Gestion de los residentes</p>
             </div>
             <div class="controles-superiores">
-                <p class="resumen-registros">X registros</p>
+                <p class="resumen-registros">1 registros</p>
                 <div class="acciones-superiores">
                     <label class="solo-lectores" for="buscar-residente">Buscar residente</label>
                     <input id="buscar-residente" class="campo-busqueda" type="search" placeholder="Buscar...">
@@ -283,7 +283,116 @@
                     </div>
                 </section>
             </div>
-            <button class="boton-editar-detalle" type="button" aria-label="Editar residente">✎</button>
+            <a class="boton-editar-detalle" href="#editar-residente" aria-label="Editar residente">✎</a>
+        </section>
+    </div>
+    <div class="modal-edicion-residente" id="editar-residente">
+        <a class="modal-edicion-fondo" href="rresidentes.html#detalle-residente" aria-label="Descartar cambios y volver al detalle"></a>
+        <section class="panel-edicion-residente" role="dialog" aria-modal="true" aria-labelledby="titulo-edicion-residente">
+            <a class="cerrar-detalle" href="rresidentes.html#detalle-residente" aria-label="Descartar cambios y volver al detalle">×</a>
+            <span class="marca-edicion-residente" aria-hidden="true">✎</span>
+            <h2 class="solo-lectores" id="titulo-edicion-residente">Editar datos del residente</h2>
+            <div class="contenido-edicion-residente">
+                <section class="seccion-edicion-residente">
+                    <h3>Datos de identificación y contacto</h3>
+                    <div class="campos-edicion-residente">
+                        <label class="campo-edicion-residente">
+                            <span>Primer Nombre</span>
+                            <input type="text" value="Tomas">
+                        </label>
+                        <label class="campo-edicion-residente">
+                            <span>Primer Apellido</span>
+                            <input type="text" value="Martin">
+                        </label>
+                        <label class="campo-edicion-residente">
+                            <span>Segundo Nombre</span>
+                            <input type="text" value="Yeral">
+                        </label>
+                        <label class="campo-edicion-residente">
+                            <span>Segundo Apellido</span>
+                            <input type="text" value="Ramriez">
+                        </label>
+                        <label class="campo-edicion-residente">
+                            <span>Celular</span>
+                            <input type="tel" value="3123125789">
+                        </label>
+                        <label class="campo-edicion-residente">
+                            <span>Telefono</span>
+                            <input type="tel" value="3123125789">
+                        </label>
+                        <label class="campo-edicion-residente">
+                            <span>Nu. Identificacion</span>
+                            <input type="text" value="CC 123456789">
+                        </label>
+                        <label class="campo-edicion-residente">
+                            <span>Calidad del residente</span>
+                            <select>
+                                <option selected>Propietario residente</option>
+                                <option>Arrendatario</option>
+                                <option>Familiar</option>
+                            </select>
+                        </label>
+                    </div>
+                    <div class="ubicaciones-edicion-residente">
+                        <fieldset class="grupo-ubicacion-edicion">
+                            <legend>Nu. Torre</legend>
+                            <input class="radio-edicion-residente" id="torre-residente-a" name="torre-edicion" type="radio" value="Torre A" checked>
+                            <label class="opcion-edicion-residente" for="torre-residente-a">Torre A</label>
+                            <input class="radio-edicion-residente" id="torre-residente-b" name="torre-edicion" type="radio" value="Torre B">
+                            <label class="opcion-edicion-residente" for="torre-residente-b">Torre B</label>
+                            <input class="radio-edicion-residente" id="torre-residente-c" name="torre-edicion" type="radio" value="Torre C">
+                            <label class="opcion-edicion-residente" for="torre-residente-c">Torre C</label>
+                        </fieldset>
+                        <fieldset class="grupo-ubicacion-edicion">
+                            <legend>Nu. Apartamento</legend>
+                            <input class="radio-edicion-residente" id="apartamento-residente-001" name="apartamento-edicion" type="radio" value="001" checked>
+                            <label class="opcion-edicion-residente" for="apartamento-residente-001">001</label>
+                            <input class="radio-edicion-residente" id="apartamento-residente-002" name="apartamento-edicion" type="radio" value="002">
+                            <label class="opcion-edicion-residente" for="apartamento-residente-002">002</label>
+                            <input class="radio-edicion-residente" id="apartamento-residente-003" name="apartamento-edicion" type="radio" value="003">
+                            <label class="opcion-edicion-residente" for="apartamento-residente-003">003</label>
+                        </fieldset>
+                    </div>
+                </section>
+                <section class="seccion-edicion-residente">
+                    <h3>Datos vehiculares y de acceso</h3>
+                    <div class="campos-vehiculo-edicion">
+                        <label class="campo-edicion-residente">
+                            <span>Vehiculo</span>
+                            <select>
+                                <option selected>Carro</option>
+                                <option>Moto</option>
+                                <option>Bicicleta</option>
+                            </select>
+                        </label>
+                        <label class="campo-edicion-residente">
+                            <span>Cantidad</span>
+                            <input type="number" value="2">
+                        </label>
+                        <label class="campo-edicion-residente">
+                            <span>Marca</span>
+                            <input type="text" value="Toyota">
+                        </label>
+                        <label class="campo-edicion-residente">
+                            <span>Tipo</span>
+                            <input type="text" value="Automovil">
+                        </label>
+                        <label class="campo-edicion-residente">
+                            <span>Color</span>
+                            <input type="text" value="Negro">
+                        </label>
+                        <label class="campo-edicion-residente">
+                            <span>Nu. Placa</span>
+                            <input type="text" value="FQQ-241">
+                        </label>
+                        <label class="campo-edicion-residente">
+                            <span>Modelo</span>
+                            <input type="text" value="Corolla">
+                        </label>
+                    </div>
+                </section>
+            </div>
+            <a class="boton-guardar-edicion-residente" href="rresidentes.html#detalle-residente" aria-label="Guardar sin conservar los cambios">↓</a>
         </section>
     </div>
 </body>

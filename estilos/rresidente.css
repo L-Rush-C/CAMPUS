@@ -477,6 +477,7 @@ body {
   align-items: center;
   justify-content: center;
   padding: 20px;
+  scale: 150%;
 }
 
 .modal-detalle:target {
@@ -613,6 +614,174 @@ body {
   background: #76efa0;
   color: #fff;
   font-size: 22px;
+}
+
+.modal-edicion-residente {
+  position: fixed;
+  z-index: 7;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  scale: 150%;
+}
+
+.modal-edicion-residente:target {
+  display: flex;
+}
+
+.modal-edicion-fondo {
+  position: absolute;
+  inset: 0;
+  background: rgb(0 0 0 / 36%);
+}
+
+.panel-edicion-residente {
+  position: relative;
+  z-index: 1;
+  width: min(330px, calc(100vw - 36px));
+  padding: 25px 12px 14px;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 8px 26px rgb(14 22 40 / 14%);
+}
+
+.panel-edicion-residente .cerrar-detalle {
+  top: -20px;
+  right: 0px;
+}
+
+.marca-edicion-residente {
+  position: absolute;
+  top: -10px;
+  left: 14px;
+  display: flex;
+  width: 48px;
+  height: 27px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 3px;
+  background: #76efa0;
+  color: #fff;
+  font-size: 16px;
+}
+
+.contenido-edicion-residente {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 8px;
+}
+
+.seccion-edicion-residente h3 {
+  min-height: 12px;
+  margin: 0 0 3px;
+  color: #a3a8b4;
+  font-size: 8px;
+  font-weight: 500;
+}
+
+.campos-edicion-residente {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3px 6px;
+}
+
+.campo-edicion-residente {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 1px;
+  color: #a3a8b4;
+  font-size: 6px;
+}
+
+.campo-edicion-residente input,
+.campo-edicion-residente select {
+  width: 100%;
+  min-width: 0;
+  height: 12px;
+  padding: 2px 4px;
+  border: 0;
+  border-radius: 4px;
+  background: #ededed;
+  color: #606776;
+  font: inherit;
+  font-size: 6px;
+}
+
+.ubicaciones-edicion-residente {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 5px;
+}
+
+.grupo-ubicacion-edicion {
+  display: grid;
+  min-width: 0;
+  gap: 3px;
+  margin: 0;
+  padding: 4px;
+  border: 0;
+  border-radius: 4px;
+  background: #ededed;
+}
+
+.grupo-ubicacion-edicion legend {
+  padding: 0;
+  color: #a3a8b4;
+  font-size: 6px;
+}
+
+.radio-edicion-residente {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.opcion-edicion-residente {
+  min-height: 14px;
+  padding: 2px 4px;
+  border-radius: 3px;
+  background: #fff;
+  color: #606776;
+  font-size: 7px;
+  cursor: pointer;
+}
+
+.radio-edicion-residente:checked + .opcion-edicion-residente {
+  background: #cff9ef;
+  color: #399c8f;
+}
+
+.radio-edicion-residente:focus-visible + .opcion-edicion-residente {
+  outline: 1px solid #399c8f !important;
+}
+
+.campos-vehiculo-edicion {
+  display: grid;
+  gap: 3px;
+}
+
+.boton-guardar-edicion-residente {
+  position: absolute;
+  right: -28px;
+  bottom: 20px;
+  display: flex;
+  width: 28px;
+  height: 28px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 3px;
+  background: #76efa0;
+  color: #fff;
+  font-size: 18px;
+  text-decoration: none;
 }
 
 .solo-lectores {
